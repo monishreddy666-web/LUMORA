@@ -187,19 +187,33 @@ export function OnboardingWizard() {
               {error}
             </p>
           )}
-          <div className="onboarding__suggestions">
-            {SUGGESTED_GOALS.map((suggestion) => (
-              <button
-                key={suggestion}
-                type="button"
-                className={`onboarding__chip${goalValue === suggestion ? ' is-selected' : ''}`}
-                onClick={() => {
-                  setGoal(suggestion)
-                }}
-              >
-                {suggestion}
-              </button>
-            ))}
+          <div className="onboarding__suggestions-wrap">
+            <p className="onboarding__suggestions-label" id="onboarding-suggestions-label">
+              Suggested goals
+            </p>
+            <div
+              className="onboarding__suggestions"
+              role="group"
+              aria-labelledby="onboarding-suggestions-label"
+            >
+              {SUGGESTED_GOALS.map((suggestion) => {
+                const selected = goalValue === suggestion
+                return (
+                  <button
+                    key={suggestion}
+                    type="button"
+                    aria-pressed={selected}
+                    className={`onboarding__chip${selected ? ' is-selected' : ''}`}
+                    onClick={() => {
+                      setGoal(suggestion)
+                    }}
+                  >
+                    <Icon icon={Sparkles} size="sm" className="onboarding__chip-icon" />
+                    <span>{suggestion}</span>
+                  </button>
+                )
+              })}
+            </div>
           </div>
           <Button size="lg" onClick={submitGoal}>
             Continue

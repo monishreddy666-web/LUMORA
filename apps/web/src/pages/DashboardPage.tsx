@@ -871,12 +871,12 @@ function PopularSkillsSection() {
                   Practice with Tutor
                 </Button>
               </Link>
-              <Link to="/skills">
+              <Link to={`/learn/new?goal=${encodeURIComponent(skill.name)}`}>
                 <Button
                   variant="primary"
                   size="sm"
                   iconEnd={<Icon icon={ArrowRight} />}
-                  title="View in Skill Graph"
+                  title={`Create a new learning goal for ${skill.name}`}
                 >
                   Explore
                 </Button>
@@ -1064,8 +1064,13 @@ function RecommendedSection() {
                 <span style={{ fontSize: '0.75rem', color: 'rgb(var(--text-tertiary))' }}>
                   {course.learners}
                 </span>
-                <Link to={course.route}>
-                  <Button variant="primary" size="sm" iconEnd={<Icon icon={ArrowRight} />}>
+                <Link to={`/learn/new?goal=${encodeURIComponent(course.title)}`}>
+                  <Button
+                    variant="primary"
+                    size="sm"
+                    iconEnd={<Icon icon={ArrowRight} />}
+                    title={`Create a new learning goal for ${course.title}`}
+                  >
                     Start Path
                   </Button>
                 </Link>
