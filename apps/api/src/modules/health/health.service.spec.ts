@@ -8,6 +8,7 @@ import { HealthService } from './health.service'
 vi.mock('../../config/env.config', () => ({
   getEnv: () => ({
     SUPABASE_URL: 'https://test.supabase.co',
+    SUPABASE_ANON_KEY: 'test-anon-key',
     NODE_ENV: 'test',
   }),
 }))
@@ -120,8 +121,11 @@ describe('HealthService', () => {
     it('hits the correct Supabase health URL', async () => {
       await makeService().readiness()
       expect(fetchSpy).toHaveBeenCalledWith(
-        'https://test.supabase.co/health',
-        expect.objectContaining({ signal: expect.anything() }),
+        'https://test.supabase.co/auth/v1/health',
+        expect.objectContaining({
+          headers: { apikey: 'test-anon-key' },
+          signal: expect.anything(),
+        }),
       )
     })
   })

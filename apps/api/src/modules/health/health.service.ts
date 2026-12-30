@@ -47,13 +47,16 @@ const SUPABASE_TIMEOUT_MS = 5_000
 @Injectable()
 export class HealthService {
   private readonly supabaseHealthUrl: string
+  private readonly supabaseAnonKey: string
 
   constructor(
     private readonly prisma: PrismaService,
     private readonly redis: RedisService,
     private readonly queue: QueueService,
   ) {
-    this.supabaseHealthUrl = `${getEnv().SUPABASE_URL}/health`
+    const env = getEnv()
+    this.supabaseHealthUrl = `${env.SUPABASE_URL.replace(/\/+$/, '')}/auth/v1/health`
+    this.supabaseAnonKey = env.SUPABASE_ANON_KEY
   }
 
   /** Is this process alive. Touches nothing external, so it cannot hang. */
@@ -120,6 +123,7 @@ export class HealthService {
     const start = Date.now()
     try {
       const res = await fetch(this.supabaseHealthUrl, {
+        headers: { apikey: this.supabaseAnonKey },
         signal: AbortSignal.timeout(SUPABASE_TIMEOUT_MS),
       })
       return { status: res.ok ? 'ok' : 'down', latencyMs: Date.now() - start }
